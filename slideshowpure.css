@@ -15,6 +15,15 @@
 
   --slideshow-dots-reserve: max(2.5vh, 1.75rem);
 
+  /* Distance from the stage bottom to the first home row. Measured against the
+     stage itself (100%) rather than 100vh, so a theme that shrinks or moves
+     #slides-container still keeps the slide content inside the bar. LayoutSync
+     publishes --slideshow-rows-top; the fallback is the viewport maths used
+     before the rows have been measured. */
+  --slideshow-content-anchor: calc(
+    100% - var(--slideshow-rows-top, var(--slideshow-content-top))
+  );
+
   --slideshow-gutter: 4vw;
   --slideshow-font: "Archivo Narrow", "Noto Sans", sans-serif;
 
@@ -356,8 +365,7 @@
   position: absolute;
   right: 3%;
   bottom: calc(
-    var(--slideshow-height) - var(--slideshow-content-top) +
-      var(--slideshow-dots-reserve)
+    var(--slideshow-content-anchor) + var(--slideshow-dots-reserve)
   );
   z-index: 5;
   display: flex;
@@ -490,8 +498,7 @@
   position: absolute;
   left: var(--slideshow-gutter);
   bottom: calc(
-    var(--slideshow-height) - var(--slideshow-content-top) +
-      var(--slideshow-dots-reserve)
+    var(--slideshow-content-anchor) + var(--slideshow-dots-reserve)
   );
   width: min(46%, 46rem);
   display: flex;
@@ -836,9 +843,7 @@
     left: 50%;
     right: auto;
     transform: translateX(-50%);
-    bottom: calc(
-      var(--slideshow-height) - var(--slideshow-content-top) + 7vh
-    );
+    bottom: calc(var(--slideshow-content-anchor) + 7vh);
     width: 92%;
     align-items: center;
     text-align: center;
@@ -867,9 +872,7 @@
 
   .dots-container {
     top: auto;
-    bottom: calc(
-      var(--slideshow-height) - var(--slideshow-content-top) + 1.5vh
-    );
+    bottom: calc(var(--slideshow-content-anchor) + 1.5vh);
     left: 50%;
     right: auto;
     transform: translateX(-50%) scale(0.8);
@@ -1035,7 +1038,7 @@
 #slides-container.layout-plate .dots-container {
   left: var(--slideshow-gutter);
   right: auto;
-  bottom: calc(var(--slideshow-height) - var(--slideshow-content-top) - 2.2vh);
+  bottom: calc(var(--slideshow-content-anchor) - 2.2vh);
   gap: 0;
 }
 
@@ -1085,11 +1088,11 @@
 
 .layout-tv #slides-container.layout-plate .slide-content {
   gap: clamp(1rem, 2vh, 1.9rem);
-  bottom: calc(var(--slideshow-height) - var(--slideshow-content-top) + 5vh);
+  bottom: calc(var(--slideshow-content-anchor) + 5vh);
 }
 
 .layout-tv #slides-container.layout-plate .dots-container {
-  bottom: calc(var(--slideshow-height) - var(--slideshow-content-top) + 0.6vh);
+  bottom: calc(var(--slideshow-content-anchor) + 0.6vh);
 }
 
 .layout-tv #slides-container.layout-plate .dot {
@@ -1133,7 +1136,7 @@
   #slides-container.layout-plate .plate {
     inset: auto 0 0 0;
     width: auto;
-    height: calc(var(--slideshow-height) - var(--slideshow-content-top) + 36vh);
+    height: calc(var(--slideshow-content-anchor) + 36vh);
     background: linear-gradient(
       to top,
       var(--plate) 0,
@@ -1185,8 +1188,7 @@
 
   top: auto;
   bottom: calc(
-    var(--slideshow-height) - var(--slideshow-content-top) +
-      var(--slideshow-dots-reserve)
+    var(--slideshow-content-anchor) + var(--slideshow-dots-reserve)
   );
 
   max-height: calc(
@@ -1272,7 +1274,7 @@
 
 #slides-container.layout-plate .dots-container {
   top: auto;
-  bottom: calc(var(--slideshow-height) - var(--slideshow-content-top) + 1.5vh);
+  bottom: calc(var(--slideshow-content-anchor) + 1.5vh);
 }
 
 .layout-tv #slides-container.layout-plate .slide-content {
@@ -1294,7 +1296,7 @@
 @media (max-width: 767px) and (orientation: portrait) {
   #slides-container.layout-plate .slide-content {
     top: auto;
-    bottom: calc(var(--slideshow-height) - var(--slideshow-content-top) + 7vh);
+    bottom: calc(var(--slideshow-content-anchor) + 7vh);
     max-height: none;
   }
 
@@ -1378,25 +1380,16 @@
 
 #slides-container.layout-plate .dots-container {
   top: auto;
-  bottom: calc(
-    100% - var(--slideshow-content-top) + var(--slideshow-page-offset, 0px) +
-      3vh
-  );
+  bottom: calc(var(--slideshow-content-anchor) + 3vh);
 }
 
 .layout-tv #slides-container.layout-plate .dots-container {
-  bottom: calc(
-    100% - var(--slideshow-content-top) + var(--slideshow-page-offset, 0px) +
-      4vh
-  );
+  bottom: calc(var(--slideshow-content-anchor) + 4vh);
 }
 
 @media (max-width: 767px) and (orientation: portrait) {
   #slides-container.layout-plate .dots-container {
-    bottom: calc(
-      100% - var(--slideshow-content-top) + var(--slideshow-page-offset, 0px) +
-        2vh
-    );
+    bottom: calc(var(--slideshow-content-anchor) + 2vh);
   }
 }
 
@@ -1633,8 +1626,7 @@
 #slides-container.layout-marquee .slide-content {
   top: auto;
   bottom: calc(
-    var(--slideshow-height) - var(--slideshow-content-top) +
-      var(--slideshow-dots-reserve)
+    var(--slideshow-content-anchor) + var(--slideshow-dots-reserve)
   );
   max-height: calc(
     var(--slideshow-rows-top, var(--slideshow-content-top)) - 8vh
