@@ -18,10 +18,10 @@
   /* Distance from the stage bottom to the first home row. Measured against the
      stage itself (100%) rather than 100vh, so a theme that shrinks or moves
      #slides-container still keeps the slide content inside the bar. LayoutSync
-     publishes --slideshow-rows-top; the fallback is the viewport maths used
-     before the rows have been measured. */
+     publishes the stage offset; without it the fallback is the old viewport
+     maths. */
   --slideshow-content-anchor: calc(
-    100% - var(--slideshow-rows-top, var(--slideshow-content-top))
+    100% - var(--slideshow-content-top) + var(--slideshow-stage-top, 0px)
   );
 
   --slideshow-gutter: 4vw;
@@ -266,7 +266,8 @@
   position: relative;
 
   margin-top: calc(
-    var(--slideshow-content-top) - var(--slideshow-page-offset, 0px)
+    max(var(--slideshow-content-top), var(--slideshow-rows-cleared, 0px)) -
+      var(--slideshow-page-offset, 0px)
   );
   z-index: 6;
 }

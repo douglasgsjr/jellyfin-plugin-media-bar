@@ -3854,6 +3854,9 @@ const SlideshowManager = {
   },
 };
 
+// Gap between the bottom of a themed (card) media bar and the first home row.
+const ROWS_GAP = 24;
+
 const LayoutSync = {
   attached: false,
   published: {},
@@ -3865,21 +3868,48 @@ const LayoutSync = {
     return true;
   },
 
+  clear(name) {
+    if (!(name in this.published)) return false;
+    delete this.published[name];
+    document.documentElement.style.removeProperty(name);
+    return true;
+  },
+
   update() {
     const page = document.querySelector(".page");
     if (!page) return;
 
+    const scrollTop = document.scrollingElement.scrollTop;
+
     const offset = Math.max(
       0,
-      Math.round(
-        page.getBoundingClientRect().top + document.scrollingElement.scrollTop,
-      ),
+      Math.round(page.getBoundingClientRect().top + scrollTop),
     );
 
     let moved = this.publish("--slideshow-page-offset", `${offset}px`);
 
     const rows = document.querySelector(".homeSectionsContainer");
     const stage = document.getElementById("slides-container");
+
+    if (stage) {
+      // Where the bar starts in the document. Themes may pin it below the page
+      // top (ElegantFin draws it as a card); the layout needs that offset to
+      // keep the slide content at the same place inside the bar.
+      const stageTop = Math.round(stage.getBoundingClientRect().top + scrollTop);
+      moved = this.publish("--slideshow-stage-top", `${stageTop}px`) || moved;
+
+      // A theme that moves the bar down also expects the home rows to start
+      // below it, otherwise the first row lands on top of the card.
+      if (stageTop > 1) {
+        const below = Math.round(
+          stage.getBoundingClientRect().bottom + scrollTop + ROWS_GAP,
+        );
+        moved = this.publish("--slideshow-rows-cleared", `${below}px`) || moved;
+      } else {
+        moved = this.clear("--slideshow-rows-cleared") || moved;
+      }
+    }
+
     if (rows && stage) {
       const rowsTop = Math.round(
         rows.getBoundingClientRect().top - stage.getBoundingClientRect().top,
