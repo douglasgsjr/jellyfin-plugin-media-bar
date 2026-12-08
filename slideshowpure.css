@@ -1900,8 +1900,8 @@
 
 .ss-settings-toggle {
   position: absolute;
-  top: 5rem;
-  right: 6.2rem;
+  top: 1rem;
+  left: 1rem;
   cursor: pointer;
   color: white;
   z-index: 10;
@@ -1920,20 +1920,12 @@
 }
 
 @media (max-width: 1599px) {
-  .ss-settings-toggle {
-    top: 8rem;
-  }
-
   .ss-settings-toggle i {
     font-size: 2rem;
   }
 }
 
 @media (max-width: 767px) {
-  .ss-settings-toggle {
-    right: 3.5rem;
-  }
-
   .ss-settings-toggle i {
     font-size: 2.5rem;
   }
