@@ -3896,8 +3896,10 @@ const LayoutSync = {
       // top (ElegantFin draws it as a card); in that case the home rows belong
       // under the card instead of the usual viewport position.
       const stageTop = Math.round(stage.getBoundingClientRect().top + scrollTop);
+      const themed = stageTop > 1;
+      stage.classList.toggle("sspure-themed", themed);
 
-      if (stageTop > 1) {
+      if (themed) {
         const below = Math.round(
           stage.getBoundingClientRect().bottom + scrollTop + ROWS_GAP,
         );
