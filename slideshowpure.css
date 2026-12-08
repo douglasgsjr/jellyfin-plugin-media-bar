@@ -13,15 +13,18 @@
 
   --slideshow-content-top: 65vh;
 
+  /* Extra room below the last slide control. */
   --slideshow-dots-reserve: max(2.5vh, 1.75rem);
 
   /* Distance from the stage bottom to the first home row. Measured against the
      stage itself (100%) rather than 100vh, so a theme that shrinks or moves
-     #slides-container still keeps the slide content inside the bar. LayoutSync
-     publishes the stage offset; without it the fallback is the old viewport
-     maths. */
-  --slideshow-content-anchor: calc(
-    100% - var(--slideshow-content-top) + var(--slideshow-stage-top, 0px)
+     #slides-container keeps the slide content inside the bar. LayoutSync
+     publishes --slideshow-rows-top; the fallback is the viewport maths used
+     before the rows have been measured. The floor keeps the content off the
+     stage bottom when a theme pushes the rows below the bar. */
+  --slideshow-content-anchor: max(
+    var(--slideshow-dots-reserve),
+    calc(100% - var(--slideshow-rows-top, var(--slideshow-content-top)))
   );
 
   --slideshow-gutter: 4vw;

@@ -3893,13 +3893,10 @@ const LayoutSync = {
 
     if (stage) {
       // Where the bar starts in the document. Themes may pin it below the page
-      // top (ElegantFin draws it as a card); the layout needs that offset to
-      // keep the slide content at the same place inside the bar.
+      // top (ElegantFin draws it as a card); in that case the home rows belong
+      // under the card instead of the usual viewport position.
       const stageTop = Math.round(stage.getBoundingClientRect().top + scrollTop);
-      moved = this.publish("--slideshow-stage-top", `${stageTop}px`) || moved;
 
-      // A theme that moves the bar down also expects the home rows to start
-      // below it, otherwise the first row lands on top of the card.
       if (stageTop > 1) {
         const below = Math.round(
           stage.getBoundingClientRect().bottom + scrollTop + ROWS_GAP,
