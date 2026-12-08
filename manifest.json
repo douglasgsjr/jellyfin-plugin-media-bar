@@ -9,12 +9,12 @@
     "imageUrl": "https://raw.githubusercontent.com/douglasgsjr/jellyfin-plugin-media-bar/main/src/logo.png",
     "versions": [
       {
-        "version": "3.0.3.0",
+        "version": "3.0.4.0",
         "changelog": "Position slide content against the real Media Bar container instead of the viewport, fixing clipped titles on themes that resize the bar.",
         "targetAbi": "12.4.0.0",
-        "sourceUrl": "https://github.com/douglasgsjr/jellyfin-plugin-media-bar/releases/download/v3.0.3.0/Release-12.4.0.zip",
-        "checksum": "1a1f0bcff637e83f61ca8229d83df712",
-        "timestamp": "2026-12-08T17:15:22Z"
+        "sourceUrl": "https://github.com/douglasgsjr/jellyfin-plugin-media-bar/releases/download/v3.0.4.0/Release-12.4.0.zip",
+        "checksum": "6937751ac23ff387142d4ba3817b5291",
+        "timestamp": "2026-12-08T17:24:06Z"
       }
     ]
   }
